@@ -18,6 +18,7 @@ from LSP.plugin import PluginStartError
 from LSP.plugin import Promise
 from LSP.plugin import region_to_range
 from LSP.plugin import Request
+from LSP.plugin import run_coroutine
 from LSP.plugin import ServerResponse
 from LSP.plugin import SessionViewProtocol
 from LSP.plugin import text_document_identifier
@@ -273,7 +274,7 @@ class LspTinymistPlugin(LspPlugin):
             return Promise.resolve(None)
         if command == 'tinymist.openExternal':
             if session := self.weaksession():
-                session.open_externally(filename)
+                run_coroutine(session.open_externally(filename))
         return Promise.resolve(None)
 
     @command_handler('tinymist.runCodeLens')
